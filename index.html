@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Budget App</title>
+    <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-database.js"></script>
+    <link rel="stylesheet" href="signin.css">
+  </head>
+  <body>
+    <div id="app">
+      <!-- Sidebar -->
+      <div class="sidebar">
+        <div class="sidebar-header">
+          <div class="app-icon">
+            <div class="hamburger-menu">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <span class="app-title">Budget App</span>
+          </div>
+        </div>
+        
+        <div class="user-profile">
+          <div class="avatar">
+          <img src="https://tse4.mm.bing.net/th/id/OIP.03sPQ_sSEd_3Mp11Sx-C1QAAAA?rs=1&pid=ImgDetMain&o=7&rm=3" alt="User Avatar">  
+          </div>
+          <div class="user-info">
+            <div class="username" id="displayUsername">Guest User</div>
+            <div class="user-email" id="displayEmail">Not signed in</div>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <ul>
+            <li class="nav-item active">
+              <a href="#" class="nav-link">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-text">Signin</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon">📊</span>
+                <span class="nav-text">Dashboard</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon">💰</span>
+                <span class="nav-text">Transactions</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="game.html" class="nav-link">
+                <span class="nav-icon">🎯</span>
+                <span class="nav-text">Game</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="dashboard.html#noteform" class="nav-link">
+                <span class="nav-icon">📝</span>
+                <span class="nav-text">Notes</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="nav-item">
+            <a href="#" class="nav-link">
+              <span class="nav-icon">⚙️</span>
+              <span class="nav-text">Settings</span>
+            </a>
+          </div>
+          <div class="nav-item">
+            <a href="#" class="nav-link">
+              <span class="nav-icon">🚪</span>
+              <span class="nav-text">Log Out</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div class="main-content">
+        <div class="signin-container">
+          <div class="signin-card">
+            <h1 class="welcome-title">Welcome Back!</h1>
+            
+            <div id="message-container"></div>
+            
+            <form class="signin-form" id="signinForm">
+              <div class="form-group">
+                <label for="email" class="form-label">Email</label>
+                <input 
+                  type="email" 
+                  id="email" 
+                  class="form-input" 
+                  placeholder="Enter your email address"
+                  required
+                >
+              </div>
+              
+              <div class="form-group">
+                <label for="password" class="form-label">Password</label>
+                <input 
+                  type="password" 
+                  id="password" 
+                  class="form-input" 
+                  placeholder="Enter your password"
+                  required
+                >
+              </div>
+              
+              <button type="submit" class="signin-button" id="submitBtn">Sign In</button>
+              
+              <div class="forgot-password">
+                <a href="#" class="forgot-link">Forgot your password?</a>
+              </div>
+              
+              <div class="auth-toggle">
+                <span>Don't have an account? </span>
+                <a href="#" class="auth-toggle-link" id="toggleAuth">Sign Up</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="signin.js">
+      // Firebase configuration
+      
+    </script>
+  </body>
+</html>

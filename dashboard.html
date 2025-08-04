@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Finance Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<header>
+    <h1>Personal Finance App</h1>
+    <nav><a href="index.html">
+        <button onclick="showSection('<')"><</button></a>
+        <button onclick="showSection('dashboard')">Dashboard</button>
+        <button onclick="showSection('transactions')">Transactions</button>
+        <button onclick="showSection('notes')">Notes & Tasks</button>
+    </nav>
+</header>
+
+<div class="container">
+    <!-- Dashboard -->
+    <section id="dashboard" class="active">
+        <h2>Dashboard</h2>
+        <canvas id="balanceChart" height="120"></canvas>
+        <canvas id="incomeExpenseByMonthChart" height="120"></canvas>
+
+        <div style="margin-top:20px;">
+            <label for="monthSelector">Select Month for Expense Breakdown:</label>
+            <select id="monthSelector" onchange="renderCharts()">
+                <option value="0">January</option>
+                <option value="1">February</option>
+                <option value="2">March</option>
+                <option value="3">April</option>
+                <option value="4">May</option>
+                <option value="5">June</option>
+                <option value="6">July</option>
+                <option value="7">August</option>
+                <option value="8">September</option>
+                <option value="9">October</option>
+                <option value="10">November</option>
+                <option value="11">December</option>
+            </select>
+        </div>
+        <div class="chart-container">
+    <canvas id="expenseBreakdownChart" width="300" height="300"></canvas>
+</div>
+
+        <button onclick="showSection('transactions')" class="goto-transactions">Go to Transactions</button>
+    </section>
+
+    <!-- Transactions -->
+    <section id="transactions">
+        <h2>Transactions</h2>
+        <div id="transactionForm">
+            <input type="text" id="transactionDesc" placeholder="Description">
+            <input type="number" id="transactionAmount" placeholder="Amount (+income / -expense)">
+            <input type="date" id="transactionDate">
+            <button id="addTransaction">Add Transaction</button>
+        </div>
+        <div id="transactionList"></div>
+    </section>
+
+    <!-- Notes & Tasks -->
+    <div id="notes">
+        <h2>Notes</h2>
+        <div id="noteForm">
+            <input type="text" id="noteText" placeholder="Write a note...">
+            <select id="noteColor">
+                <option value="#fff176">Yellow</option>
+                <option value="#a5d6a7">Green</option>
+                <option value="#90caf9">Blue</option>
+                <option value="#ffab91">Orange</option>
+                <option value="#f48fb1">Pink</option>
+            </select>
+            <button id="addNote">Add Note</button>
+        </div>
+        <div id="notesContainer"></div>
+
+        <h2>To-Do</h2>
+        <input type="text" id="todoInput" placeholder="Enter task">
+        <button id="addTodo">Add Task</button>
+        <input type="text" id="searchTodos" placeholder="Search tasks...">
+        <div id="todoContainer"></div>
+    </div>
+</div>
+
+<script src="dashboard.js"></script>
+</body>
+</html>
